@@ -1,0 +1,25 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npx shadcn@latest add:*)",
+      "WebFetch(domain:ui.shadcn.com)",
+      "Bash(npx shadcn:*)",
+      "Bash(npm run dev:*)",
+      "Bash(taskkill /F /PID 18832)",
+      "Bash(cat:*)",
+      "Bash(netstat:*)",
+      "Bash(findstr:*)",
+      "Bash(psql:*)",
+      "Bash(npx prisma studio:*)",
+      "Bash(taskkill:*)",
+      "Bash(npx prisma db pull:*)",
+      "Bash(npx ts-node:*)",
+      "Bash(npx prisma db execute:*)",
+      "Bash(npm test:*)",
+      "Bash(curl:*)",
+      "Bash(npm run build:*)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}

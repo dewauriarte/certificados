@@ -1,0 +1,20 @@
+-- Limpiar datos de seeds (mantener estructura de tablas)
+DELETE FROM Matricula WHERE estudiante_id IN (SELECT id FROM Estudiante WHERE dni LIKE '70%');
+DELETE FROM Estudiante WHERE dni LIKE '70%';
+DELETE FROM Parametro;
+DELETE FROM UsuarioRol;
+DELETE FROM Usuario;
+DELETE FROM PasarelaPago;
+DELETE FROM MetodoPago;
+DELETE FROM TipoSolicitud;
+DELETE FROM RolPermiso;
+DELETE FROM Permiso;
+DELETE FROM Rol;
+DELETE FROM Periodo;
+DELETE FROM CurriculoGrado;
+DELETE FROM AreaCurricular;
+DELETE FROM Seccion;
+DELETE FROM AnioLectivo;
+DELETE FROM Grado;
+DELETE FROM NivelEducativo;
+DELETE FROM ConfiguracionInstitucion;

@@ -1,0 +1,305 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Prevenir transiciones durante la carga inicial */
+.preload * {
+  transition: none !important;
+}
+
+/* Asegurar que los elementos se rendericen con los colores correctos desde el inicio */
+html.dark {
+  color-scheme: dark;
+}
+
+html.light {
+  color-scheme: light;
+}
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+
+    --primary: 222.2 47.4% 11.2%;
+    --primary-foreground: 210 40% 98%;
+
+    --secondary: 210 40% 96.1%;
+    --secondary-foreground: 222.2 47.4% 11.2%;
+
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+
+    --accent: 210 40% 96.1%;
+    --accent-foreground: 222.2 47.4% 11.2%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 222.2 84% 4.9%;
+
+    --radius: 0.5rem;
+
+    --sidebar-background: 0 0% 100%;
+
+    --sidebar-foreground: 240 5.9% 10%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 214.3 31.8% 91.4%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 0 0% 7%;
+    --foreground: 0 0% 98%;
+
+    --card: 0 0% 7%;
+    --card-foreground: 0 0% 98%;
+
+    --popover: 0 0% 7%;
+    --popover-foreground: 0 0% 98%;
+
+    --primary: 0 0% 98%;
+    --primary-foreground: 0 0% 9%;
+
+    --secondary: 0 0% 15%;
+    --secondary-foreground: 0 0% 98%;
+
+    --muted: 0 0% 15%;
+    --muted-foreground: 0 0% 64%;
+
+    --accent: 0 0% 15%;
+    --accent-foreground: 0 0% 98%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 0 0% 15%;
+    --input: 0 0% 15%;
+    --ring: 0 0% 83%;
+    
+    --sidebar-background: 0 0% 9%;
+    --sidebar-foreground: 0 0% 98%;
+    --sidebar-primary: 0 0% 98%;
+    --sidebar-primary-foreground: 0 0% 9%;
+    --sidebar-accent: 0 0% 15%;
+    --sidebar-accent-foreground: 0 0% 98%;
+    --sidebar-border: 0 0% 15%;
+    --sidebar-ring: 0 0% 83%;
+  }
+}
+
+@layer base {
+  * {
+    border-color: hsl(var(--border));
+  }
+  body {
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
+  }
+}
+
+
+
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Fix para sidebar móvil - evitar transparencias y parpadeos */
+[data-sidebar="sidebar"][data-mobile="true"] {
+  background-color: hsl(var(--sidebar-background)) !important;
+}
+
+[data-sidebar="sidebar"] {
+  background-color: hsl(var(--sidebar-background));
+}
+
+/* Asegurar que el Sheet tenga z-index correcto y no sea transparente */
+[data-radix-dialog-content][data-sidebar="sidebar"] {
+  background-color: hsl(var(--sidebar-background)) !important;
+  opacity: 1 !important;
+}
+
+/* Asegurar que los elementos del sidebar tengan el fondo correcto */
+[data-sidebar="sidebar"] * {
+  transition: background-color 0.15s ease-in-out;
+}
+
+/* Evitar parpadeos en los items del menú */
+[data-sidebar="menu-button"] {
+  background-color: transparent;
+  will-change: background-color;
+}
+
+[data-sidebar="menu-button"]:hover,
+[data-sidebar="menu-button"][data-active="true"] {
+  background-color: hsl(var(--sidebar-accent));
+  color: hsl(var(--sidebar-accent-foreground));
+}
+
+/* Scrollbar personalizada - delgada y moderna */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: hsl(var(--muted)) transparent;
+}
+
+/* Webkit scrollbar (Chrome, Safari, Edge) */
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  background-color: hsl(var(--muted));
+  border-radius: 4px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background-color: hsl(var(--muted-foreground) / 0.5);
+}
+
+/* Scrollbar en el sidebar */
+[data-sidebar="content"]::-webkit-scrollbar-thumb {
+  background-color: hsl(var(--sidebar-border));
+}
+
+[data-sidebar="content"]::-webkit-scrollbar-thumb:hover {
+  background-color: hsl(var(--sidebar-accent));
+}
+
+/* Estilos para el Command Dialog */
+[cmdk-root] {
+  background-color: hsl(var(--background));
+}
+
+[cmdk-input] {
+  background-color: transparent;
+  color: hsl(var(--foreground));
+}
+
+[cmdk-item] {
+  transition: background-color 0.15s ease-in-out, color 0.15s ease-in-out;
+}
+
+[cmdk-item][data-selected="true"] {
+  background-color: hsl(var(--accent));
+  color: hsl(var(--accent-foreground));
+}
+
+[cmdk-group-heading] {
+  color: hsl(var(--muted-foreground));
+}
+
+[cmdk-separator] {
+  background-color: hsl(var(--border));
+}
+
+/* Prevenir flash en avatares y botones de búsqueda */
+.preload button,
+.preload [role="button"],
+.preload [data-slot="avatar"] {
+  transition: none !important;
+}
+
+/* Asegurar que los iconos mantengan el color correcto */
+.dark svg {
+  color: inherit;
+}
+
+.light svg {
+  color: inherit;
+}
+
+/* Mejorar estilos de los separadores en el sidebar */
+[data-sidebar="separator"] {
+  background-color: hsl(var(--sidebar-border));
+  opacity: 0.5;
+}
+
+/* Mejorar estilos de los iconos en el sidebar */
+[data-sidebar="menu-button"] svg {
+  flex-shrink: 0;
+  width: 1rem;
+  height: 1rem;
+}
+
+/* Label de grupo más sutil */
+[data-sidebar="group-label"] {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: hsl(var(--sidebar-foreground) / 0.6);
+}
+
+/* Mejorar padding del contenido del sidebar */
+[data-sidebar="content"] {
+  padding-top: 0.5rem;
+}
+
+/* Hover effect mejorado para items del sidebar */
+[data-sidebar="menu-button"]:hover svg {
+  color: hsl(var(--sidebar-accent-foreground));
+}
+
+/* Estado activo mejorado */
+[data-sidebar="menu-button"][data-active="true"] svg {
+  color: hsl(var(--sidebar-accent-foreground));
+}
+
+/* Mejorar estilo de sub-items */
+[data-sidebar="menu-sub-button"] {
+  padding-left: 1.75rem;
+  font-size: 0.875rem;
+}
+
+[data-sidebar="menu-sub-button"] svg {
+  width: 0.5rem;
+  height: 0.5rem;
+  opacity: 0.5;
+}
+
+[data-sidebar="menu-sub-button"][data-active="true"] svg {
+  opacity: 1;
+}
+
+/* Mejorar el ChevronRight */
+[data-sidebar="menu-button"] svg:last-child {
+  opacity: 0.5;
+}
+
+/* Tamaño consistente de iconos */
+[data-sidebar="menu-button"] > svg:first-child {
+  width: 1rem;
+  height: 1rem;
+}
+
+

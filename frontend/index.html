@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sistema de Certificados</title>
+    <script>
+      // Prevenir flash de tema claro - se ejecuta antes de cargar React
+      (function() {
+        const storageKey = 'vite-ui-theme';
+        const theme = localStorage.getItem(storageKey) || 'system';
+        const root = document.documentElement;
+        
+        if (theme === 'system') {
+          const systemTheme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+          root.classList.add(systemTheme);
+        } else {
+          root.classList.add(theme);
+        }
+        
+        // Agregar clase preload al body para deshabilitar transiciones iniciales
+        document.addEventListener('DOMContentLoaded', function() {
+          document.body.classList.add('preload');
+          // Remover después de un pequeño delay
+          setTimeout(function() {
+            document.body.classList.remove('preload');
+          }, 50);
+        });
+      })();
+    </script>
+  </head>
+  <body class="min-h-screen bg-background antialiased">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
